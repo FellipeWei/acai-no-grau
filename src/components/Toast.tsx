@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { CheckCircle2 } from 'lucide-react'
+import { Moto } from './Moto'
 import { useCart } from '../state/cart'
 
 /** Aviso discreto quando algo entra na sacola, com atalho para abri-la. */
@@ -18,7 +18,9 @@ export function Toast() {
     <div className={`toast ${show ? 'is-on' : ''}`} role="status" aria-live="polite">
       {lastAdded && (
         <>
-          <CheckCircle2 aria-hidden="true" />
+          <span className="toast__moto">
+            <Moto animate angle={16} />
+          </span>
           <span>
             <strong>{lastAdded.name}</strong> foi para a sacola
           </span>
