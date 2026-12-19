@@ -1,0 +1,208 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  height: var(--header-h);
+  color: var(--branco);
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease,
+    box-shadow 0.4s ease,
+    backdrop-filter 0.4s ease;
+}
+.header.is-scrolled {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: saturate(1.6) blur(16px);
+  -webkit-backdrop-filter: saturate(1.6) blur(16px);
+  color: var(--roxo-escuro);
+  box-shadow: 0 1px 0 var(--line);
+}
+.header__bar {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  min-height: 44px;
+}
+.header__logo img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease-out);
+}
+.header__logo:hover img {
+  transform: rotate(-8deg) scale(1.04);
+}
+.header__name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.header__name strong {
+  font-weight: 400;
+  color: var(--lima);
+}
+.header.is-scrolled .header__name strong {
+  color: var(--roxo-vivo);
+}
+
+.header__nav {
+  display: flex;
+  gap: clamp(18px, 2.2vw, 36px);
+}
+.header__nav a {
+  position: relative;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 10px 0;
+}
+.header__nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s var(--ease-out);
+}
+.header__nav a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.header__right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.header__cart,
+.header__toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: inherit;
+  transition:
+    background-color 0.3s ease,
+    transform 0.35s var(--ease-out);
+}
+.header.is-scrolled .header__cart,
+.header.is-scrolled .header__toggle {
+  background: var(--lilas-claro);
+}
+.header__cart:hover,
+.header__toggle:hover {
+  transform: translateY(-2px);
+}
+.header__cart:active {
+  transform: scale(0.94);
+}
+.header__cart svg,
+.header__toggle svg {
+  width: 21px;
+  height: 21px;
+}
+.header__cart.is-bump {
+  animation: cart-bump 0.45s var(--ease-out);
+}
+@keyframes cart-bump {
+  40% {
+    transform: scale(1.18);
+  }
+}
+.header__count {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--lima);
+  color: var(--roxo-escuro);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 20px;
+  text-align: center;
+}
+.header__toggle {
+  display: none;
+}
+
+.header__sheet {
+  position: fixed;
+  inset: var(--header-h) 0 0;
+  background: var(--roxo-escuro);
+  color: var(--branco);
+  padding: 24px 0 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+}
+.header__sheet[hidden] {
+  display: none;
+}
+.header__sheet nav {
+  display: grid;
+}
+.header__sheet nav a {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 11vw, 64px);
+  line-height: 1.15;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  animation: sheet-in 0.6s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 45ms);
+}
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+.header__sheet-info {
+  margin-top: 28px;
+  font-size: 14px;
+  color: var(--lilas);
+}
+.header.is-menu {
+  background: var(--roxo-escuro);
+  color: var(--branco);
+  backdrop-filter: none;
+}
+
+@media (max-width: 1080px) {
+  .header__nav {
+    display: none;
+  }
+  .header__toggle {
+    display: grid;
+  }
+}
+@media (max-width: 480px) {
+  .header__name {
+    display: none;
+  }
+}
