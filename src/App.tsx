@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
+import { Road } from './components/Road'
 import { Combos } from './components/Combos'
 import { Builder } from './components/Builder'
 import { Complements } from './components/Complements'
@@ -55,6 +56,7 @@ export default function App() {
       <Header />
       <main id="conteudo">
         <Hero />
+        <Road />
         <Combos />
         <Builder />
         <Complements />

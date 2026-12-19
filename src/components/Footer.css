@@ -125,3 +125,15 @@
     width: 100%;
   }
 }
+
+.footer__moto {
+  width: clamp(110px, 12vw, 170px);
+  margin-right: auto;
+  align-self: center;
+}
+@media (max-width: 720px) {
+  .footer__moto {
+    order: -1;
+    width: 110px;
+  }
+}

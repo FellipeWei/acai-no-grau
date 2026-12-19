@@ -47,3 +47,14 @@
   font-weight: 800;
   font-size: 13px;
 }
+
+.toast .toast__moto {
+  width: 40px;
+  flex: none;
+  overflow: visible;
+  margin: -10px 0 -4px;
+}
+.toast .toast__moto svg {
+  width: 100%;
+  height: auto;
+}

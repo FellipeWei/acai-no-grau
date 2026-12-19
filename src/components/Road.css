@@ -1,0 +1,73 @@
+.road {
+  position: relative;
+  overflow: hidden;
+  background: var(--roxo-escuro);
+  color: var(--lima);
+  padding-block: 22px 0;
+}
+.road__track {
+  display: flex;
+  width: max-content;
+  animation: road-slide 38s linear infinite;
+}
+.road__row {
+  display: flex;
+  align-items: center;
+}
+.road__item {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(18px, 2vw, 32px);
+  padding-right: clamp(18px, 2vw, 32px);
+}
+.road__word {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 4.6vw, 64px);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+.road__moto {
+  width: clamp(64px, 6.4vw, 96px);
+  flex: none;
+}
+
+/* pista: linha tracejada com uma moto cruzando */
+.road__lane {
+  position: relative;
+  height: clamp(74px, 7vw, 96px);
+  margin-top: 10px;
+  border-top: 1px solid rgba(199, 165, 240, 0.18);
+  background: repeating-linear-gradient(90deg, rgba(199, 165, 240, 0.35) 0 34px, transparent 34px 64px) center 70% / 100% 3px no-repeat;
+}
+.road__rider {
+  position: absolute;
+  left: 0;
+  bottom: 8px;
+  width: clamp(90px, 8vw, 120px);
+  animation: road-ride 9s linear infinite;
+}
+@keyframes road-slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes road-ride {
+  from {
+    transform: translateX(-130px);
+  }
+  to {
+    transform: translateX(calc(100vw + 30px));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .road__track,
+  .road__rider {
+    animation: none;
+  }
+  .road__rider {
+    left: auto;
+    right: var(--gutter);
+  }
+}

@@ -1,0 +1,40 @@
+.moto {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+/* empina girando em volta do ponto de apoio do pneu traseiro */
+.moto__body {
+  transform-box: view-box;
+  transform-origin: 58px 180px;
+  transform: rotate(var(--moto-angle, -24deg));
+}
+.moto--anim .moto__body {
+  animation: moto-wheelie 2.4s var(--ease-soft) infinite alternate;
+}
+.moto__wheel {
+  transform-box: view-box;
+}
+.moto--anim .moto__wheel {
+  animation: moto-spin 0.55s linear infinite;
+}
+@keyframes moto-wheelie {
+  from {
+    transform: rotate(calc(var(--moto-angle, -24deg) + 7deg));
+  }
+  to {
+    transform: rotate(calc(var(--moto-angle, -24deg) - 5deg));
+  }
+}
+@keyframes moto-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .moto--anim .moto__body,
+  .moto--anim .moto__wheel {
+    animation: none;
+  }
+}

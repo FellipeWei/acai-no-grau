@@ -1,6 +1,7 @@
 import { ArrowUpRight, Clock, MapPin } from 'lucide-react'
 import { store } from '../data/store'
 import { whatsappLink } from '../lib/whatsapp'
+import { Moto } from './Moto'
 import './Footer.css'
 
 export function Footer() {
@@ -10,6 +11,9 @@ export function Footer() {
         <h2 id="contato-title" className="footer__title" data-reveal>
           Bateu a vontade? <em>Peça agora.</em>
         </h2>
+        <div className="footer__moto" data-reveal>
+          <Moto animate angle={22} />
+        </div>
         <div className="footer__actions" data-reveal>
           <a className="btn btn--light" href={whatsappLink(`Olá! Vim pelo site do ${store.name} e quero fazer um pedido.`)} target="_blank" rel="noreferrer">
             Pedir pelo WhatsApp <ArrowUpRight aria-hidden="true" />
