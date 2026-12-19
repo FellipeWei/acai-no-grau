@@ -1,0 +1,49 @@
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: 140;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100% - 32px);
+  padding: 10px 10px 10px 16px;
+  border-radius: 999px;
+  background: var(--roxo-escuro);
+  color: var(--branco);
+  box-shadow: 0 18px 40px -16px rgba(35, 9, 63, 0.6);
+  font-size: 14px;
+  transform: translate(-50%, 140%);
+  opacity: 0;
+  transition:
+    transform 0.55s var(--ease-out),
+    opacity 0.3s ease;
+  pointer-events: none;
+}
+.toast.is-on {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+.toast svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: var(--lima);
+}
+.toast span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.toast button {
+  flex: none;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--lima);
+  color: var(--roxo-escuro);
+  font-weight: 800;
+  font-size: 13px;
+}

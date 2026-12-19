@@ -1,0 +1,132 @@
+.about {
+  padding: clamp(88px, 11vw, 160px) 0;
+  background: var(--roxo-escuro);
+  color: var(--branco);
+  overflow: hidden;
+}
+.about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+.eyebrow--light {
+  color: var(--lima);
+  margin-bottom: 18px;
+}
+.about__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(56px, 8vw, 128px);
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+.about__title em {
+  font-style: normal;
+  color: var(--lilas);
+}
+.about__lead {
+  margin-top: 24px;
+  font-size: clamp(17px, 1.4vw, 20px);
+  color: rgba(255, 255, 255, 0.8);
+  max-width: 48ch;
+}
+.about__pillars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 32px;
+  margin: 44px 0 44px;
+  padding: 0;
+  list-style: none;
+}
+.about__pillars li {
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+.about__num {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--lima);
+}
+.about__pillars h3 {
+  margin-top: 6px;
+  font-size: 20px;
+  font-weight: 800;
+}
+.about__pillars p {
+  margin-top: 6px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.about__visual {
+  position: relative;
+  aspect-ratio: 1 / 1.08;
+}
+.about__frame {
+  position: absolute;
+  border-radius: var(--radius);
+  overflow: hidden;
+  will-change: transform;
+}
+.about__frame--main {
+  inset: 6% 8% 10% 0;
+  background: var(--roxo);
+}
+.about__frame--main .render img {
+  object-fit: cover;
+  transform: scale(1.06);
+}
+.about__frame--a {
+  right: 0;
+  top: 0;
+  width: 34%;
+  aspect-ratio: 1;
+  background: var(--lilas);
+}
+.about__frame--b {
+  right: 4%;
+  bottom: 0;
+  width: 38%;
+  aspect-ratio: 1;
+  background: var(--branco);
+}
+.about__seal {
+  position: absolute;
+  left: -2%;
+  bottom: 2%;
+  width: 22%;
+  height: auto;
+  border-radius: 50%;
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.5);
+  animation: seal-spin 30s linear infinite;
+}
+@keyframes seal-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (max-width: 960px) {
+  .about__grid {
+    grid-template-columns: 1fr;
+  }
+  .about__visual {
+    max-width: 560px;
+    width: 100%;
+    margin-inline: auto;
+  }
+}
+@media (max-width: 560px) {
+  .about__pillars {
+    grid-template-columns: 1fr;
+  }
+  .about .btn {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about__seal {
+    animation: none;
+  }
+}
