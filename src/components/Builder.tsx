@@ -69,11 +69,12 @@ export function Builder() {
       {
         key: `custom:${sizeId}:${baseId}:${[...chosen].sort().join(',')}`,
         kind: 'custom',
-        name: `Açaí do seu jeito ${size.label}`,
+        name: `Açaí do seu jeito · ${size.label}`,
         details,
         unitPrice: unit,
         visuals,
         base: baseId,
+        vessel: size.vessel,
       },
       qty,
     )
@@ -97,7 +98,15 @@ export function Builder() {
           <div className="builder__canvas">
             {mounted && (
               <Suspense fallback={null}>
-                <BuilderScene toppings={visuals} base={baseId} scale={size.scale} active={near} reduced={reduced} lite={lite} />
+                <BuilderScene
+                  toppings={visuals}
+                  base={baseId}
+                  vessel={size.vessel}
+                  scale={size.scale}
+                  active={near}
+                  reduced={reduced}
+                  lite={lite}
+                />
               </Suspense>
             )}
           </div>
@@ -118,7 +127,11 @@ export function Builder() {
               {sizes.map((s) => (
                 <label key={s.id} className={`opt opt--size ${s.id === sizeId ? 'is-on' : ''}`}>
                   <input type="radio" name="tamanho" value={s.id} checked={s.id === sizeId} onChange={() => setSizeId(s.id)} />
-                  <span className="opt__cup" style={{ '--h': s.scale } as React.CSSProperties} aria-hidden="true" />
+                  <span
+                    className={`opt__cup ${s.vessel === 'pote' ? 'opt__cup--pote' : ''}`}
+                    style={{ '--h': s.scale } as React.CSSProperties}
+                    aria-hidden="true"
+                  />
                   <span className="opt__name">{s.label}</span>
                   <span className="opt__price">{money(s.price)}</span>
                 </label>
