@@ -4,21 +4,24 @@
  * Os preços são em reais (número). Confira com a loja antes de publicar.
  */
 import type { VisualKey } from '../three/ingredients'
+import type { Vessel } from '../three/cup'
 
 export type Size = {
   id: string
   label: string
   ml: number
   price: number
-  /** Escala do copo 3D no montador. */
+  /** Escala do recipiente 3D no montador. */
   scale: number
+  /** Copo ou pote (o de 1 litro vem em pote, como na loja). */
+  vessel: Vessel
 }
 
 export const sizes: Size[] = [
-  { id: '300', label: '300 ml', ml: 300, price: 12, scale: 0.82 },
-  { id: '500', label: '500 ml', ml: 500, price: 18, scale: 0.92 },
-  { id: '700', label: '700 ml', ml: 700, price: 22, scale: 1.0 },
-  { id: '1000', label: '1 litro', ml: 1000, price: 33, scale: 1.08 },
+  { id: '300', label: 'Copo 300 ml', ml: 300, price: 12, scale: 0.84, vessel: 'copo' },
+  { id: '500', label: 'Copo 500 ml', ml: 500, price: 18, scale: 0.94, vessel: 'copo' },
+  { id: '700', label: 'Copo 700 ml', ml: 700, price: 22, scale: 1.02, vessel: 'copo' },
+  { id: '1000', label: 'Pote 1 litro', ml: 1000, price: 33, scale: 1.0, vessel: 'pote' },
 ]
 
 export type BaseId = 'tradicional' | 'ninho' | 'morango'
@@ -117,6 +120,8 @@ export type Combo = {
   visuals: VisualKey[]
   base: BaseId
   badge?: string
+  /** Recipiente do render (padrão: copo). */
+  vessel?: Vessel
 }
 
 export const combos: Combo[] = [
@@ -203,5 +208,33 @@ export const combos: Combo[] = [
   },
 ]
 
-/** Combos em destaque na primeira fila (os demais aparecem em "ver todos"). */
-export const featuredComboIds = ['no-grau', 'motor-de-arranque', 'revisao-no-grau']
+/**
+ * Produtos especiais, em destaque acima dos combos.
+ * Preços do cardápio digital: Açaí na Lata R$ 17,50 e Pote 1 L R$ 33,00.
+ */
+export const specials: Combo[] = [
+  {
+    id: 'acai-na-lata',
+    name: 'Açaí na lata',
+    description: 'Camadas de açaí e creme de ninho numa lata transparente e lacrada. Pega, abre e leva para onde quiser.',
+    sizeLabel: 'Lata individual',
+    price: 17.5,
+    items: ['Açaí', 'Creme de ninho'],
+    visuals: [],
+    base: 'ninho',
+    badge: 'Novidade',
+    vessel: 'lata',
+  },
+  {
+    id: 'pote-1-litro',
+    name: 'Pote de 1 litro',
+    description: 'A porção para dividir: açaí bem servido com banana, morango, granola e leite em pó.',
+    sizeLabel: 'Pote 1 litro',
+    price: 33,
+    items: ['Açaí', 'Banana', 'Morango', 'Granola', 'Leite em pó'],
+    visuals: ['banana', 'morango', 'granola', 'leitePo'],
+    base: 'tradicional',
+    badge: 'Para dividir',
+    vessel: 'pote',
+  },
+]

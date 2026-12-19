@@ -159,6 +159,12 @@
   background: linear-gradient(var(--lilas) 0 22%, var(--roxo) 22%);
   transition: background 0.3s ease;
 }
+.opt__cup--pote {
+  width: 40px;
+  height: 28px;
+  margin-top: 18px;
+  clip-path: polygon(0 0, 100% 0, 90% 100%, 10% 100%);
+}
 .opt.is-on .opt__cup {
   background: linear-gradient(var(--lilas) 0 22%, var(--roxo-escuro) 22%);
 }

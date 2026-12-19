@@ -155,6 +155,23 @@ export const geos = {
   bis: () => g('bis', () => new THREE.BoxGeometry(0.3, 0.075, 0.13)),
   acaiBerry: () => g('acaiBerry', () => new THREE.SphereGeometry(0.1, 20, 14)),
   powderGrain: () => g('powderGrain', () => new THREE.IcosahedronGeometry(0.013, 0)),
+  dollop: () =>
+    g('dollop', () => {
+      const geo = new THREE.SphereGeometry(0.17, 32, 18, 0, Math.PI * 2, 0, Math.PI * 0.62)
+      geo.scale(1, 0.62, 1)
+      geo.translate(0, -0.02, 0)
+      // ondulação suave de creme recém-colocado
+      const p = geo.getAttribute('position')
+      for (let i = 0; i < p.count; i++) {
+        const x = p.getX(i)
+        const z = p.getZ(i)
+        const a = Math.atan2(z, x)
+        const k = 1 + Math.sin(a * 3) * 0.05 + Math.sin(a * 5 + 1) * 0.03
+        p.setXYZ(i, x * k, p.getY(i), z * k)
+      }
+      geo.computeVertexNormals()
+      return geo
+    }),
   powderMound: () =>
     g('powderMound', () => {
       const geo = new THREE.SphereGeometry(0.2, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2)
@@ -300,12 +317,11 @@ const CREAM_COLORS: Partial<Record<VisualKey, string>> = {
 export function makeDollop(key: VisualKey, scale = 1) {
   const color = CREAM_COLORS[key] ?? '#ffffff'
   const material = key === 'cremeAvela' ? mat.glossy(color, 0.32) : mat.cream(color)
-  const { geo, tip } = swirlGeometry({ r0: 0.15, r1: 0.02, rise: 0.2, turns: 1.7, tube0: 0.085, tube1: 0.03, segments: 120 })
+  // colherada lisa e arredondada, levemente irregular (sem espiral)
   const grp = new THREE.Group()
-  const a = new THREE.Mesh(geo, material)
-  const b = new THREE.Mesh(tip, material)
-  a.userData.owned = b.userData.owned = true
-  grp.add(a, b)
+  const blob = new THREE.Mesh(geos.dollop(), material)
+  blob.userData.owned = false
+  grp.add(blob)
   grp.scale.setScalar(scale)
   return grp
 }

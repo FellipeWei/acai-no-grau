@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { Check, Plus } from 'lucide-react'
-import { combos, type Combo } from '../data/menu'
+import { combos, specials, type Combo } from '../data/menu'
 import { useCart } from '../state/cart'
 import { money } from '../lib/format'
 import { Render } from './Render'
 import './Combos.css'
 
-function ComboCard({ combo, index }: { combo: Combo; index: number }) {
+function ComboCard({ combo, index, feature = false }: { combo: Combo; index: number; feature?: boolean }) {
   const { add } = useCart()
   const [added, setAdded] = useState(false)
   const extras = combo.items.filter((i) => i !== 'Açaí')
@@ -20,16 +20,24 @@ function ComboCard({ combo, index }: { combo: Combo; index: number }) {
       unitPrice: combo.price,
       visuals: combo.visuals,
       base: combo.base,
+      vessel: combo.vessel,
     })
     setAdded(true)
     window.setTimeout(() => setAdded(false), 1400)
   }
 
   return (
-    <article className="combo" data-reveal style={{ '--d': `${(index % 3) * 0.08}s` } as React.CSSProperties}>
+    <article
+      className={`combo ${feature ? 'combo--feature' : ''}`}
+      data-reveal
+      style={{ '--d': `${(index % 3) * 0.08}s` } as React.CSSProperties}
+    >
       <div className="combo__media">
         {combo.badge && <span className="combo__badge">{combo.badge}</span>}
-        <Render spec={{ type: 'cup', toppings: combo.visuals, base: combo.base, size: 720 }} alt={`Copo do combo ${combo.name}`} />
+        <Render
+          spec={{ type: 'cup', toppings: combo.visuals, base: combo.base, vessel: combo.vessel, size: feature ? 820 : 720 }}
+          alt={combo.vessel === 'lata' ? `Lata de ${combo.name.toLowerCase()}` : combo.vessel === 'pote' ? combo.name : `Copo do combo ${combo.name}`}
+        />
       </div>
       <div className="combo__body">
         <h3 className="combo__name">{combo.name}</h3>
@@ -70,9 +78,15 @@ export function Combos() {
             </h2>
           </div>
           <p className="lead" data-reveal>
-            Os favoritos da casa, já montados. Todos em copo de 300 ml, com o açaí batido na hora.
+            A novidade na lata, o pote de 1 litro para dividir e os combos favoritos da casa, já montados.
           </p>
         </header>
+
+        <div className="combos__specials">
+          {specials.map((c, i) => (
+            <ComboCard key={c.id} combo={c} index={i} feature />
+          ))}
+        </div>
 
         <div className="combos__grid">
           {list.map((c, i) => (

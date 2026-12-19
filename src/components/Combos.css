@@ -13,6 +13,46 @@
   margin-bottom: 18px;
 }
 
+/* ---------- Destaques: lata e pote ---------- */
+.combos__specials {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 36px);
+  margin-bottom: clamp(56px, 6vw, 88px);
+}
+.combo.combo--feature {
+  background: var(--lilas-claro);
+  border-radius: calc(var(--radius) * 1.3);
+  overflow: hidden;
+}
+.combo--feature .combo__media {
+  border-radius: 0;
+  aspect-ratio: 5 / 4;
+  background: var(--roxo);
+}
+.combo--feature .combo__media::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(55% 45% at 50% 55%, rgba(199, 165, 240, 0.45), transparent 72%);
+}
+.combo--feature .combo__media::after {
+  background: radial-gradient(closest-side, rgba(20, 4, 40, 0.45), transparent);
+}
+.combo--feature .combo__body {
+  padding: clamp(24px, 2.6vw, 40px);
+}
+.combo--feature .combo__name {
+  font-size: clamp(34px, 3.2vw, 52px);
+  line-height: 0.95;
+}
+.combo--feature .combo__meta li {
+  background: var(--branco);
+}
+.combo--feature .combo__price {
+  font-size: 40px;
+}
+
 .combos__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -168,6 +208,14 @@
   }
 }
 
+@media (max-width: 760px) {
+  .combos__specials {
+    grid-template-columns: 1fr;
+  }
+  .combo--feature .combo__media {
+    aspect-ratio: 1 / 1;
+  }
+}
 @media (max-width: 1024px) {
   .combos__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

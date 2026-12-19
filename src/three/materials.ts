@@ -323,5 +323,10 @@ export const mat = {
       () => new THREE.MeshPhysicalMaterial({ map: bananaFaceTexture(), roughness: 0.4, clearcoat: 0.5 }),
     ),
   wafer: () => memo('wafer', () => new THREE.MeshStandardMaterial({ map: waferTexture(), roughness: 0.7 })),
+  metal: () =>
+    memo(
+      'metal',
+      () => new THREE.MeshPhysicalMaterial({ color: '#d7d5de', metalness: 1, roughness: 0.28, clearcoat: 0.6, clearcoatRoughness: 0.2 }),
+    ),
   powder: () => memo('powder', () => new THREE.MeshStandardMaterial({ color: '#fffaf0', roughness: 1 })),
 }

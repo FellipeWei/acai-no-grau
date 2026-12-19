@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
-import { buildCup, disposeCup, loadLogoTexture, type CupBase } from './cup'
+import { buildCup, disposeCup, loadLogoTexture, type CupBase, type Vessel } from './cup'
 import {
   type VisualKey,
   SCATTER,
@@ -28,7 +28,7 @@ import { mat } from './materials'
  */
 
 export type SnapshotSpec =
-  | { type: 'cup'; toppings: VisualKey[]; base: CupBase; size?: number }
+  | { type: 'cup'; toppings: VisualKey[]; base: CupBase; vessel?: Vessel; size?: number }
   | { type: 'ingredient'; visual: VisualKey; size?: number }
   | { type: 'closeup'; toppings: VisualKey[]; base: CupBase; size?: number }
 
@@ -201,8 +201,8 @@ async function render(spec: SnapshotSpec): Promise<string> {
       scene.add(cup)
       disposeAfter = cup
       camera.fov = 30
-      camera.position.set(0, 4.6, 3.4)
-      camera.lookAt(0, 2.45, 0)
+      camera.position.set(0, 4.9, 3.4)
+      camera.lookAt(0, 2.6, 0)
       camera.updateProjectionMatrix()
     } else {
       const g = ingredientGroup(spec.visual)
@@ -212,14 +212,15 @@ async function render(spec: SnapshotSpec): Promise<string> {
     }
   } else {
     const label = await loadLogoTexture().catch(() => null)
-    const cup = buildCup({ toppings: spec.toppings, base: spec.base, frost: true, label })
+    const vessel = spec.type === 'cup' ? spec.vessel : undefined
+    const cup = buildCup({ toppings: spec.toppings, base: spec.base, vessel, frost: true, label })
     cup.rotation.y = -0.25
     scene.add(cup)
     disposeAfter = cup
     if (spec.type === 'closeup') {
       camera.fov = 26
-      camera.position.set(0.4, 4.3, 3.6)
-      camera.lookAt(0, 2.3, 0)
+      camera.position.set(0.4, 4.6, 3.4)
+      camera.lookAt(0, 2.5, 0)
       camera.updateProjectionMatrix()
     } else {
       cup.rotation.x = 0.05

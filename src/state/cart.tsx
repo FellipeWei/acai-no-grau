@@ -12,6 +12,7 @@ export type CartItem = {
   /** Ingredientes para a miniatura 3D. */
   visuals?: string[]
   base?: string
+  vessel?: string
 }
 
 type State = { items: CartItem[] }

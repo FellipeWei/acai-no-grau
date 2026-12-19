@@ -5,7 +5,7 @@ import { money } from '../lib/format'
 import { orderMessage, whatsappLink, type Checkout } from '../lib/whatsapp'
 import { Render } from './Render'
 import type { VisualKey } from '../three/ingredients'
-import type { CupBase } from '../three/cup'
+import type { CupBase, Vessel } from '../three/cup'
 import './CartDrawer.css'
 
 const emptyCheckout: Checkout = { name: '', mode: 'entrega', address: '', payment: 'Pix', change: '', notes: '' }
@@ -112,7 +112,13 @@ export function CartDrawer() {
                 <li key={i.key} className="line">
                   <div className="line__img">
                     <Render
-                      spec={{ type: 'cup', toppings: (i.visuals ?? []) as VisualKey[], base: (i.base ?? 'tradicional') as CupBase, size: 320 }}
+                      spec={{
+                        type: 'cup',
+                        toppings: (i.visuals ?? []) as VisualKey[],
+                        base: (i.base ?? 'tradicional') as CupBase,
+                        vessel: (i.vessel ?? 'copo') as Vessel,
+                        size: 320,
+                      }}
                       alt=""
                     />
                   </div>
